@@ -1,49 +1,49 @@
 # Reel «El falansterio», de Charles Fourier: guion completo
 
-Vertical 9:16, unos 2:27 con el ritmo de la voz de Nathan. Mismo objetivo y estructura que el de *Utopía*: gancho con un problema que tiene casi todo el mundo, la idea bien explicada, el lado oscuro y una pregunta final.
+Vertical 9:16, unos 2:16 con el ritmo de la voz de Nathan. Mismo objetivo y estructura que el de *Utopía*: gancho con un problema que tiene casi todo el mundo, la idea bien explicada, el lado oscuro y una pregunta final.
 El texto limpio para pegar en ElevenLabs está en `voz.txt` (sin títulos, para que la voz no los lea).
 
 ## Texto
 
-**1. Gancho y presentación (0:00–0:22)**
+**1. Gancho y presentación (0:00–0:21)**
 > ¿Te imaginás vivir en una sociedad donde trabajar no sea aburrido?
 > Sin contar las horas. Sin odiar los lunes.
-> Charles Fourier la diseñó hace doscientos años. Y sabía de qué hablaba: de chico juró odiar el comercio para siempre... y terminó trabajando en el comercio.
-> A su invento le puso un nombre rarísimo: **falansterio**.
+> Charles Fourier la diseñó hace doscientos años. Y conocía el problema: de chico juró odiar el comercio para siempre... y terminó trabajando en eso.
+> Le puso un nombre rarísimo: **falansterio**.
 
-**2. Por qué nos aburrimos (0:22–0:50)**
-> ¿Y por qué nos aburre el trabajo? Para Fourier, porque hacemos siempre lo mismo.
-> Decía que tenemos una «pasión mariposa»: necesitamos ir de una cosa a otra.
+**2. Por qué nos aburrimos (0:21–0:44)**
+> ¿Por qué nos aburrimos? Según él, por hacer siempre lo mismo.
+> Tenemos una «pasión mariposa»: necesitamos ir de una cosa a otra.
 > El entusiasmo dura una hora y media. Dos, como mucho.
-> Por eso, ahí cambiás de tarea unas ocho veces por día. Y siempre en grupo, con gente a la que le gusta lo mismo.
-> A las cinco, el establo. A las siete, el jardín. Más tarde, las verduras.
+> Por eso, ahí cambiás de tarea unas ocho veces por día, con gente a la que le gusta lo mismo.
+> A las cinco, el establo. A las siete, el jardín.
 
-**3. Qué es un falansterio (0:50–1:03)**
+**3. Qué es un falansterio (0:44–0:56)**
 > ¿Y dónde pasa todo esto? En un palacio para mil seiscientas personas.
 > Casas, talleres y comedores, unidos por galerías con calefacción.
-> Ricos y pobres viven juntos. A propósito.
+> Ricos y pobres, juntos. A propósito.
 
-**4. El trabajo sucio y la idea (1:03–1:27)**
+**4. El trabajo sucio y la idea (0:56–1:19)**
 > Pero... ¿quién junta la basura? Los chicos. Y les encanta.
-> Fourier vio que a muchos les gusta ensuciarse, y pensó: que sirva para algo.
+> Si les gusta ensuciarse, pensó Fourier, que sirva para algo.
 > Los llamó «las Pequeñas Hordas». Limpian lo que nadie quiere limpiar, y para ellos es un honor.
 > Ahí está la idea: **no cambies a la gente para que aguante el trabajo. Cambiá el trabajo para que le guste a la gente**.
 
-**5. La plata y la libertad (1:27–1:48)**
+**5. La plata y la libertad (1:19–1:38)**
 > ¿Y el sueldo? No hay: sos socio.
 > De cada doce monedas, cinco van al trabajo, cuatro al que puso el dinero y tres al talento.
 > Y si sos pobre, igual tenés comida, ropa y techo garantizados.
-> También escribió que una sociedad avanza cuando avanza la libertad de las mujeres. En mil ochocientos ocho.
+> Y escribió que una sociedad avanza cuando avanza la libertad de las mujeres.
 
-**6. El lado oscuro (1:48–2:02)**
+**6. El lado oscuro (1:38–1:52)**
 > Entonces, ¿es perfecto? No tanto.
 > Te levantás a las tres y media de la mañana.
 > Fourier también anunció que el mar iba a tener gusto a limonada.
 > Y, sin ninguna gracia, escribió ataques contra los judíos.
 
-**7. Qué pasó y cierre (2:02–2:27)**
-> Nunca vio funcionar su palacio. En Estados Unidos hubo unos treinta intentos, y casi todos duraron pocos años.
-> Pero en Francia, un fabricante de estufas hizo uno a su manera, y duró como cooperativa hasta mil novecientos sesenta y ocho.
+**7. Qué pasó y cierre (1:52–2:16)**
+> Nunca vio funcionar su palacio. En Estados Unidos lo intentaron unas treinta veces, y casi nunca duró.
+> Pero en Francia, un fabricante de estufas hizo su propia versión, y fue cooperativa hasta mil novecientos sesenta y ocho.
 > Y la pregunta sigue viva: si pudieras cambiar de trabajo cada dos horas, ¿cuáles elegirías?
 > Te leo en los comentarios.
 
@@ -52,7 +52,7 @@ Para Fourier, la gente no es vaga: se aburre. Si cada persona elige tareas que l
 
 ## Cómo se mantiene la atención
 - El gancho ataca un problema común: aburrirse en el trabajo. Enseguida se ve que Fourier también lo sufría.
-- Lo de los chicos y la basura aparece a los 50 segundos, más o menos, como **segundo gancho**, justo cuando la atención suele caer.
+- Lo de los chicos y la basura aparece cerca de 0:56 como **segundo gancho**, justo cuando la atención suele caer.
 - Cada parte abre con una pregunta corta: «¿Y dónde pasa todo esto?», «¿quién junta la basura?», «¿Y el sueldo?».
 - La imagen cambia cada 2 o 3 segundos y cada número aparece grande en pantalla.
 - El tono baja de golpe en «sin ninguna gracia»: la música se corta y no hay chiste visual.
