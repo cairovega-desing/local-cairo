@@ -148,6 +148,7 @@ function escenaTierra(t){
   const m=t-5.42;if(m>0&&t<6.4){const s='AÑO 1516',c=s.slice(0,Math.floor(m*17));al(1-P(t,6.15,6.35),()=>{ctx.font='900 78px Figtree';const w=ctx.measureText(s).width;ctx.fillStyle='rgba(18,8,8,.86)';ctx.fillRect(540-w/2-34,1400,w+68,120);ctx.fillStyle=CREMA;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(c+(Math.floor(t*6)%2||c.length<s.length?'|':''),540-w/2,1463)})}
   brasas(t,70,'#ff9a45',.8);
 }
+var SINF=false;
 function escenaIsla(t){
   const u=eo(P(t,6.55,7.6)),rev=t-8.8,fl=rev>0?Math.exp(-rev*5):0,z=lerp(1.35,1,u)+.04*P(t,7.6,10)+(rev>0?.05*eo(P(rev,0,.4)):0);
   cielo(t,1);ctx.save();ctx.translate(W/2+Math.sin(t*61)*fl*9,1000);ctx.scale(z,z);ctx.translate(-W/2,-1000);
@@ -175,7 +176,7 @@ function escenaIsla(t){
   onda(540,sy,P(rev,0,.75),'255,226,160',900);if(fl>.02)glow(540,790,900,'255,235,190',fl*.85);
   ctx.restore();
   // seis fichas en blanco -> U T O P Í A
-  const L='UTOPÍA';for(let i=0;i<6;i++){const k=back(P(t,7.22+i*.06,7.5+i*.06));if(k<=0)continue;const f=P(t,8.76+i*.045,8.98+i*.045),s=Math.abs(Math.cos(f*Math.PI)),ab=f>.5,x=540+(i-2.5)*160,y=640+Math.sin(t*3+i*.7)*5;
+  const L='UTOPÍA';for(let i=0;i<6&&!SINF;i++){const k=back(P(t,7.22+i*.06,7.5+i*.06));if(k<=0)continue;const f=P(t,8.76+i*.045,8.98+i*.045),s=Math.abs(Math.cos(f*Math.PI)),ab=f>.5,x=540+(i-2.5)*160,y=640+Math.sin(t*3+i*.7)*5;
     at(x,y,(rnd(i)-.5)*.07*(1-f),1,()=>{ctx.scale(k*Math.max(.03,s),k*(1+.12*Math.sin(f*Math.PI)));ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=26;ctx.shadowOffsetY=10;ctx.fillStyle=ab?lin(0,-100,0,100,[0,'#ffe9b0'],[1,'#f0b244']):'rgba(20,14,18,.88)';ctx.beginPath();ctx.roundRect(-73,-98,146,196,14);ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle=ab?'#fff4d2':CREMA;ctx.lineWidth=5;ctx.stroke();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`900 ${ab?150:104}px Figtree`;ctx.fillStyle=ab?'#5a1410':'rgba(246,223,176,.75)';ctx.fillText(ab?L[i]:'?',0,ab?(L[i]=='Í'?-2:8):8)})}
   brasas(t,60,'#ffd08a',.6);
 }
@@ -191,3 +192,4 @@ let capa=null;function escenaIslaCapa(t,k){if(k>=1){ctx.globalAlpha=1;return esc
   const snap=mkc(W,H,g=>g.drawImage(cv,0,0));ctx.globalAlpha=1;escenaIsla(t);ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1-k;ctx.drawImage(snap,0,0);ctx.globalAlpha=1}
 window.listo=fuentes();
 </script>
+<script src="resto.js"></script><script src="iconos.js"></script><script src="vec_resto.js"></script>

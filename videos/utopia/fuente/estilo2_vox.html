@@ -89,4 +89,6 @@ window.dibujar=t=>{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCom
   ctx.fillStyle=ctx.createRadialGradient?(()=>{const v=ctx.createRadialGradient(540,900,640,540,960,1320);v.addColorStop(0,'rgba(60,30,10,0)');v.addColorStop(1,'rgba(50,24,8,.55)');return v})():0;ctx.fillRect(0,0,W,H);
   subtitulo(t)};
 window.listo=(async()=>{await fuentes();for(const[k,f]of Object.entries({more:'more_c.png',pot:'pot_c.png',isla:'isla_c.png',nave:'nave_c.png',papel:'papel.jpg',rojo:'papel_rojo.jpg',amar:'papel_amar.jpg'}))I[k]=await cargar('img/'+f);I.sol=sol(430,'#cf4428');I.solc=sol(470,'#eadcb8')})();
+
 </script>
+<script src="resto.js"></script><script src="vox_resto.js"></script>

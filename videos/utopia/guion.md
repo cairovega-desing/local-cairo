@@ -1,7 +1,9 @@
 # Reel «Utopía», de Tomás Moro: guion completo
 
-Vertical 9:16, 1:45 aproximadamente. Los primeros 10 s ya están animados en los dos estilos.
-La locución entera, con voz sintética de guía, está en `voz_guia_completa.mp3`: sirve para tomar el ritmo. La voz final es la grabada por el autor del video.
+Vertical 9:16. Video completo de 2:13 en los dos estilos, con la voz de ElevenLabs «Nathan»:
+`utopia_completo_vectorial.mp4` y `utopia_completo_vox.mp4`.
+De la locución solo se cortó el título leído «4. El lado oscuro»; el resto quedó como vino.
+Los tiempos que figuran abajo son los del guion original de 1:45. `voz_guia_completa.mp3` es una voz de guía anterior.
 
 ## Texto
 
@@ -92,8 +94,19 @@ No salen del libro: «el oro vale porque nosotros decidimos que vale» y «¿y s
 En el libro estas ideas las cuenta un personaje, el viajero Rafael; Moro aclara al final que no está de acuerdo con todo.
 
 ## Cómo volver a renderizar
+Desde la carpeta `fuente` (unos 10 minutos por video):
 ```bash
-cd fuente && python3 audio.py && node render.js estilo1_vector.html v1.mp4 60 && node render.js estilo2_vox.html v2.mp4 30
+python3 audio_completo.py voz/nathan.mp3
+DUR=133.2 node render.js 'estilo1_vector.html?v=nathan' v1.mp4 30
+DUR=133.2 node render.js 'estilo2_vox.html?v=nathan' v2.mp4 30
 ```
-Después se une cada video con `audio1.wav` o `audio2.wav` usando ffmpeg.
-Voz: Piper `es_AR-daniela-high`. Retrato, isla, barco y orinal del estilo Vox: imágenes generadas con IA (Figma). Música y efectos: generados por código.
+Después se une cada video con `completo1.wav` (vectorial) o `completo2.wav` (vox) usando ffmpeg.
+Los segundos de cada palabra están en `nathan.json`. Para sacar fotos sueltas: `node render.js 'estilo2_vox.html?v=nathan' carpeta 30 12.3,45,90`.
+Las versiones cortas de 10 s se hacen con `python3 audio.py` y las mismas páginas sin `?v=nathan`.
+
+## Créditos de los materiales
+- Voz del video completo: ElevenLabs, «Nathan». Voz de las versiones de 10 s: Piper `es_AR-daniela-high`.
+- Retrato, isla, barco y orinal del estilo Vox: imágenes generadas con IA (Figma).
+- Recortes en grabado del estilo Vox: hechos a partir de Fluent Emoji de Microsoft (licencia MIT).
+- Siluetas del estilo vectorial (`iconos.js`): game-icons.net, autores Lorc, Delapouite y otros (licencia CC BY 3.0, pide mencionarlos).
+- Música y efectos: generados por código.
