@@ -110,3 +110,4 @@ Las versiones cortas de 10 s se hacen con `python3 audio.py` y las mismas págin
 - Recortes en grabado del estilo Vox: hechos a partir de Fluent Emoji de Microsoft (licencia MIT).
 - Siluetas del estilo vectorial (`iconos.js`): game-icons.net, autores Lorc, Delapouite y otros (licencia CC BY 3.0, pide mencionarlos).
 - Música y efectos: generados por código.
+- Opciones de música en `musica/`: composiciones originales hechas con `fuente/musica.py` y el banco de instrumentos MuseScore_General (licencia MIT). Todavía no están puestas en los videos.
