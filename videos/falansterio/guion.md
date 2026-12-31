@@ -1,6 +1,6 @@
 # Reel «El falansterio», de Charles Fourier: guion completo
 
-Vertical 9:16, unos 2:16 con el ritmo de la voz de Nathan. Mismo objetivo y estructura que el de *Utopía*: gancho con un problema que tiene casi todo el mundo, la idea bien explicada, el lado oscuro y una pregunta final.
+Vertical 9:16, 2:13 con la voz de Nathan. Mismo objetivo y estructura que el de *Utopía*: gancho con un problema que tiene casi todo el mundo, la idea bien explicada, el lado oscuro y una pregunta final.
 El texto limpio para pegar en ElevenLabs está en `voz.txt` (sin títulos, para que la voz no los lea).
 
 ## Texto
@@ -11,48 +11,66 @@ El texto limpio para pegar en ElevenLabs está en `voz.txt` (sin títulos, para 
 > Charles Fourier la diseñó hace doscientos años. Y conocía el problema: de chico juró odiar el comercio para siempre... y terminó trabajando en eso.
 > Le puso un nombre rarísimo: **falansterio**.
 
-**2. Por qué nos aburrimos (0:21–0:44)**
+**2. Por qué nos aburrimos (0:21–0:43)**
 > ¿Por qué nos aburrimos? Según él, por hacer siempre lo mismo.
 > Tenemos una «pasión mariposa»: necesitamos ir de una cosa a otra.
 > El entusiasmo dura una hora y media. Dos, como mucho.
 > Por eso, ahí cambiás de tarea unas ocho veces por día, con gente a la que le gusta lo mismo.
 > A las cinco, el establo. A las siete, el jardín.
 
-**3. Qué es un falansterio (0:44–0:56)**
+**3. Qué es un falansterio (0:43–0:55)**
 > ¿Y dónde pasa todo esto? En un palacio para mil seiscientas personas.
 > Casas, talleres y comedores, unidos por galerías con calefacción.
 > Ricos y pobres, juntos. A propósito.
 
-**4. El trabajo sucio y la idea (0:56–1:19)**
+**4. El trabajo sucio y la idea (0:55–1:18)**
 > Pero... ¿quién junta la basura? Los chicos. Y les encanta.
 > Si les gusta ensuciarse, pensó Fourier, que sirva para algo.
 > Los llamó «las Pequeñas Hordas». Limpian lo que nadie quiere limpiar, y para ellos es un honor.
 > Ahí está la idea: **no cambies a la gente para que aguante el trabajo. Cambiá el trabajo para que le guste a la gente**.
 
-**5. La plata y la libertad (1:19–1:38)**
+**5. La plata y la libertad (1:18–1:36)**
 > ¿Y el sueldo? No hay: sos socio.
 > De cada doce monedas, cinco van al trabajo, cuatro al que puso el dinero y tres al talento.
 > Y si sos pobre, igual tenés comida, ropa y techo garantizados.
 > Y escribió que una sociedad avanza cuando avanza la libertad de las mujeres.
 
-**6. El lado oscuro (1:38–1:52)**
+**6. El lado oscuro (1:36–1:49)**
 > Entonces, ¿es perfecto? No tanto.
 > Te levantás a las tres y media de la mañana.
 > Fourier también anunció que el mar iba a tener gusto a limonada.
 > Y, sin ninguna gracia, escribió ataques contra los judíos.
 
-**7. Qué pasó y cierre (1:52–2:16)**
+**7. Qué pasó y cierre (1:49–2:13)**
 > Nunca vio funcionar su palacio. En Estados Unidos lo intentaron unas treinta veces, y casi nunca duró.
 > Pero en Francia, un fabricante de estufas hizo su propia versión, y fue cooperativa hasta mil novecientos sesenta y ocho.
 > Y la pregunta sigue viva: si pudieras cambiar de trabajo cada dos horas, ¿cuáles elegirías?
 > Te leo en los comentarios.
+
+## Video
+- `falansterio_vectorial.mp4`: video completo en estilo vectorial, con voz y efectos de sonido, **sin música**.
+- `musica/vals_mariposa.mp3`: música original, hecha para este video. Calla en la parte del antisemitismo.
+- `musica/prueba_con_voz.mp3`: 50 segundos de voz, efectos y música juntos.
+
+Solo se hizo el estilo vectorial; la columna «collage» de abajo queda como idea.
+
+**Cómo se rehace** (desde `videos/`):
+```bash
+RAIZ=$PWD DUR=132.8 node utopia/fuente/render.js falansterio/fuente/vector.html mudo.mp4 30
+python3 falansterio/fuente/musica.py temporal musica.wav
+python3 falansterio/fuente/audio.py mezcla.wav --musica=musica.wav   # sin --musica: solo voz y efectos
+```
+Después se nivela el audio a −14 LUFS y se une con el video.
+Las escenas están en `fuente/escenas.js`, los dibujos en `fuente/dibujos.js` y el momento de cada palabra en `fuente/voz.json`.
+
+**Créditos:** voz «Nathan» de ElevenLabs. Varios íconos son de [game-icons.net](https://game-icons.net), con licencia CC BY 3.0: hay que nombrarlos en la descripción («Íconos: game-icons.net, CC BY 3.0»). Instrumentos: MuseScore_General (licencia MIT).
 
 ## La idea en una frase
 Para Fourier, la gente no es vaga: se aburre. Si cada persona elige tareas que le gustan, las hace en grupo y cambia antes de cansarse, el trabajo deja de ser un castigo. El falansterio es el edificio pensado para que eso funcione.
 
 ## Cómo se mantiene la atención
 - El gancho ataca un problema común: aburrirse en el trabajo. Enseguida se ve que Fourier también lo sufría.
-- Lo de los chicos y la basura aparece cerca de 0:56 como **segundo gancho**, justo cuando la atención suele caer.
+- Lo de los chicos y la basura aparece cerca de 0:55 como **segundo gancho**, justo cuando la atención suele caer.
 - Cada parte abre con una pregunta corta: «¿Y dónde pasa todo esto?», «¿quién junta la basura?», «¿Y el sueldo?».
 - La imagen cambia cada 2 o 3 segundos y cada número aparece grande en pantalla.
 - El tono baja de golpe en «sin ninguna gracia»: la música se corta y no hay chiste visual.
