@@ -97,7 +97,7 @@ En el libro estas ideas las cuenta un personaje, el viajero Rafael; Moro aclara 
 Desde la carpeta `fuente` (unos 10 minutos por video):
 ```bash
 python3 audio_completo.py voz/nathan.mp3 1 --musica=../musica/opcion_A_folia_oscura.mp3   # vectorial
-python3 audio_completo.py voz/nathan.mp3 2                                                 # vox
+python3 audio_completo.py voz/nathan.mp3 2 --musica=../musica/opcion_A_folia_oscura.mp3   # vox
 DUR=133.2 node render.js 'estilo1_vector.html?v=nathan' v1.mp4 30
 DUR=133.2 node render.js 'estilo2_vox.html?v=nathan' v2.mp4 30
 ```
@@ -111,4 +111,4 @@ Las versiones cortas de 10 s se hacen con `python3 audio.py` y las mismas págin
 - Recortes en grabado del estilo Vox: hechos a partir de Fluent Emoji de Microsoft (licencia MIT).
 - Siluetas del estilo vectorial (`iconos.js`): game-icons.net, autores Lorc, Delapouite y otros (licencia CC BY 3.0, pide mencionarlos).
 - Música y efectos: generados por código.
-- Opciones de música en `musica/`: composiciones originales hechas con `fuente/musica.py` y el banco de instrumentos MuseScore_General (licencia MIT). El video vectorial usa la opción A; el Vox todavía tiene la música anterior.
+- Opciones de música en `musica/`: composiciones originales hechas con `fuente/musica.py` y el banco de instrumentos MuseScore_General (licencia MIT). Los dos videos completos usan la opción A.
