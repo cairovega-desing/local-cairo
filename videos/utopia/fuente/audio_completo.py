@@ -1,6 +1,7 @@
 """Audio del video completo (133 s): voz de Nathan + música por secciones + efectos atados a las palabras.
-uso: python3 audio_completo.py voz_nathan.wav [1|2]  ->  completo1.wav (vectorial) y completo2.wav (vox)"""
+uso: python3 audio_completo.py voz_nathan.wav [1|2] [--musica=archivo.mp3]  ->  completo1.wav (vectorial) y completo2.wav (vox)"""
 import sys,json,re,unicodedata,subprocess,io
+MUS=next((a[9:] for a in sys.argv if a.startswith('--musica=')),None);sys.argv=[a for a in sys.argv if not a.startswith('--musica=')]
 VOZF=sys.argv[1];SOLO=sys.argv[2:];sys.argv=['x','nathan']
 import numpy as np,os,wave
 src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'audio.py')).read()
@@ -130,10 +131,17 @@ CALLA=[t for t,k in cosas() if k in('GOLPE','CORTE')]
 for v,mus,gan in((1,musica1,estilo1),(2,musica2,estilo2)):
     if SOLO and str(v) not in SOLO:continue
     EFECTOS.clear();fx=gan()[1]*(1 if v==1 else .9)   # efectos de los primeros 12 s
-    CFG0,CFG=CFG,None;g=np.zeros(N);efectos(g,v);m=mus();CFG=CFG0
+    CFG0,CFG=CFG,None;g=np.zeros(N);efectos(g,v);m=None if MUS else mus();CFG=CFG0
     fx=fx+eco(g,.22 if v==1 else .1,1.6 if v==1 else .8)
-    m*=.075/np.sqrt((m**2).mean());fx*=.62/np.percentile(np.abs(fx)[np.abs(fx)>.01],99.9)
+    fx*=.62/np.percentile(np.abs(fx)[np.abs(fx)>.01],99.9)
     env=np.sqrt(np.convolve(voz**2,np.ones(4800)/4800,'same'));duck=1-.55*np.clip(env/.08,0,1)
+    if MUS:   # música ya hecha, en estéreo: baja cuando hay voz y vuelve en las pausas
+        z=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',MUS,'-af','equalizer=f=2500:t=o:w=1.6:g=-2.5','-ar',str(SR),'-ac','2','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2)[:N].astype(float)
+        m=np.zeros((N,2));m[:len(z)]=z;m*=.092/np.sqrt((m**2).mean());baja=np.convolve(1-.62*np.clip(env/.07,0,1),np.hanning(9600)/np.hanning(9600).sum(),'same')
+        fon=m*baja[:,None]+(np.clip(fx,-1,1)*(.42+.4*duck)*.62)[:,None];x=voz[:,None]*1.25+fon;x[-int(.35*SR):]*=np.linspace(1,0,int(.35*SR))[:,None]
+        x=np.tanh(x*1.4)/1.4;x/=np.abs(x).max()/.9;w=wave.open(f'completo{v}.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype(np.int16).tobytes());w.close()
+        ac=env>.05;d=lambda q:20*np.log10(np.sqrt((voz[ac]**2).mean())*1.25/np.sqrt((q[ac]**2).mean()));print(v,'voz sobre música',round(d(m*baja[:,None]),1),'| sobre todo el fondo',round(d(fon),1));continue
+    m*=.075/np.sqrt((m**2).mean())
     # la música muere con el hachazo
     q=np.ones(N);i0,i1=int(CAB*SR),int((CAB+1.0)*SR);q[i0:i1]=np.linspace(.0,0,i1-i0);q[i1:i1+SR]=np.linspace(0,1,SR)
     fon=(m*duck*.85*q+np.clip(fx,-1,1)*(.42+.4*duck))*(.84 if v==1 else 1);x=voz*1.25+fon
