@@ -21,6 +21,10 @@ const PAL={
  B2:[['lo',4.7],['imaginó',4.8],['hace',5.35],['quinientos',5.5],['años.',6.0]],
  C:[['Y',6.5],['le',6.62],['puso',6.8],['un',7.1],['nombre',7.25],['que',7.55],['todavía',7.68],['usás:',8.15]],
  D:[['Utopía.',8.8]]};
-async function fuentes(){const f=[['Figtree','800','figtree-latin-800-normal'],['Figtree','900','figtree-latin-900-normal'],['DMSerif','400','dm-serif-display-latin-400-italic'],['Maquina','400','special-elite-latin-400-normal'],['Mano','700','caveat-latin-700-normal']];
+// Voz elegida con ?v=nombre (sin nada = voz guía sintética)
+const interp=(A,x,i,o)=>{for(let k=1;k<A.length;k++)if(x<=A[k][i]||k===A.length-1){const a=A[k-1],b=A[k];return a[o]+(x-a[i])/(b[i]-a[i])*(b[o]-a[o])}};
+window.tiempo=t=>t;
+async function sincronizar(){const v=new URLSearchParams(location.search).get('v');if(!v)return;const c=(await (await fetch('sinc.json')).json())[v];window.tiempo=t=>interp(c.anclas,t,0,1);for(const g in c.pal)c.pal[g].forEach((t,i)=>PAL[g][i][1]=window.tiempo(t))}
+async function fuentes(){await sincronizar();const f=[['Figtree','800','figtree-latin-800-normal'],['Figtree','900','figtree-latin-900-normal'],['DMSerif','400','dm-serif-display-latin-400-italic'],['Maquina','400','special-elite-latin-400-normal'],['Mano','700','caveat-latin-700-normal']];
  for(const[n,w,u]of f){const x=new FontFace(n,`url(fonts/${u}.woff2)`,{weight:w});await x.load();document.fonts.add(x)}}
 const cargar=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u});

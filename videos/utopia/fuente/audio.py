@@ -1,14 +1,15 @@
 """Mezcla voz + música + efectos (todo sintetizado aquí) para los dos estilos."""
-import numpy as np,wave,os
+import numpy as np,wave,os,sys,json
 from scipy.signal import butter,sosfilt,resample_poly
-os.chdir(os.path.dirname(os.path.abspath(__file__)));SR=48000;N=SR*10;rng=np.random.default_rng(7);TAU=2*np.pi
+os.chdir(os.path.dirname(os.path.abspath(__file__)));SR=48000;N=SR*10;VOZ=sys.argv[1] if len(sys.argv)>1 else '';CFG=json.load(open('sinc.json'))[VOZ] if VOZ else None;EFECTOS=[];rng=np.random.default_rng(7);TAU=2*np.pi
 def bp(x,lo=None,hi=None,o=2):
     if lo:x=sosfilt(butter(o,lo,'hp',fs=SR,output='sos'),x)
     if hi:x=sosfilt(butter(o,hi,'lp',fs=SR,output='sos'),x)
     return x
 T=lambda d:np.arange(int(d*SR))/SR
 def pon(m,x,t,g=1.):
-    i=int(t*SR);
+    if CFG and (any(m is e for e in EFECTOS) or t>=8.79):t=float(np.interp(t,[b for a,b in CFG['anclas']],[a for a,b in CFG['anclas']]))
+    i=int(t*SR)
     if i<0:x=x[-i:];i=0
     n=min(len(x),N-i);m[i:i+n]+=x[:n]*g
 def hz(n):return 440*2**((n-69)/12)
@@ -33,12 +34,15 @@ def pluck(f,d=.6,b=.5):
 def marimba(f,d=.45):t=T(d);return (np.sin(TAU*f*t)+.35*np.sin(TAU*f*3.93*t)*np.exp(-t*20))*np.exp(-t*8.5)
 # voz
 voz=np.zeros(N)
-for i,t0 in((1,.05),(2,3.05),(3,6.5),(4,8.95)):
-    w=wave.open(f'voz/{i}.wav');a=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.;a=resample_poly(a,SR,w.getframerate())
-    a=bp(a,85);a=a+.35*bp(a,2800,9000);e=np.sqrt(np.convolve(a*a,np.ones(960)/960,'same'))+1e-4;a=a*np.minimum(1.8,(.14/e)**.35);a/=np.sqrt((a[np.abs(a)>.02]**2).mean())
+INI=CFG['inicio'] if CFG else [.05,3.05,6.5,8.95]
+for i,t0 in enumerate(INI,1):
+    w=wave.open(f"voz/{VOZ+'_' if VOZ else ''}{i}.wav");a=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.;a=resample_poly(a,SR,w.getframerate()) if w.getframerate()!=SR else a.copy()
+    a=bp(a,85)
+    if not VOZ:a=a+.35*bp(a,2800,9000)
+    e=np.sqrt(np.convolve(a*a,np.ones(960)/960,'same'))+1e-4;a=a*np.minimum(1.8,(.14/e)**.35);a/=np.sqrt((a[np.abs(a)>.02]**2).mean())
     f=int(.008*SR);a[:f]*=np.linspace(0,1,f);a[-f:]*=np.linspace(1,0,f);pon(voz,a*.15,t0)
 def estilo1():
-    m=np.zeros(N);fx=np.zeros(N)
+    m=np.zeros(N);fx=np.zeros(N);EFECTOS.append(fx)
     for ns,a,d in[((38,45,50,53),0,3.3),((34,46,50,53),3.0,3.6)]:
         for n in ns:pon(m,tono(hz(n),d,at=.08 if a==0 else .4),a,.12)
     for n in(41,48,53,57,60):pon(m,tono(hz(n),2.5,at=.5),6.5,.09)
@@ -50,7 +54,7 @@ def estilo1():
         t=.05+i*.1875
         if t<2.0 or 3.1<t<6.2:pon(m,bp(pluck(hz((62,65,69,65)[i%4]-(1 if 3<t else 0)*0),.25,.5),200,3500),t,.09)
     for i,n in enumerate((69,72,76,81,84,88,93)):pon(m,ding(hz(n),1.3),6.7+i*.09,.05)
-    pon(fx,boom(52,1.8),0,.5);pon(fx,boom(40,2.2),2.2,.95);pon(fx,golpe(),2.24,.5);pon(fx,ding(620,1.2),2.2,.22)
+    pon(fx,boom(52,1.8),0,.22 if VOZ else .5);pon(fx,boom(40,2.2),2.2,.95);pon(fx,golpe(),2.24,.5);pon(fx,ding(620,1.2),2.2,.22)
     pon(fx,whoosh(.3),1.92,.5);pon(fx,papel(),1.36,.12);pon(fx,whoosh(.8,lo=60,hi=900),2.95,.6)
     for i in range(12):pon(fx,ding(1700+rng.random()*1700,.5),1.32+i*.045,.05)
     pon(fx,golpe(),3.42,.35);pon(fx,papel(),3.86,.1);pon(fx,boom(60,1.3),4.8,.4)
@@ -60,7 +64,7 @@ def estilo1():
     for i in range(6):pon(fx,tick(),7.24+i*.06,.45);pon(fx,pop(),7.24+i*.06,.1);pon(fx,papel(.09),8.78+i*.045,.2);pon(fx,ding(hz((74,78,81,86,90,93)[i]),1.2),8.84+i*.045,.1)
     pon(fx,whoosh(.5),8.3,.35);pon(fx,boom(42,1.2),8.8,.85);return eco(m,.5,2.4),eco(fx,.25)
 def estilo2():
-    m=np.zeros(N);fx=np.zeros(N);b=60/116/2 # corcheas
+    m=np.zeros(N);fx=np.zeros(N);EFECTOS.append(fx);b=60/116/2 # corcheas
     bajo=[38,None,38,45,None,41,43,None, 36,None,36,43,None,40,41,None]
     mel=[62,65,None,69,None,65,None,72, 60,64,None,67,None,64,71,None]
     for i in range(int(10/b)+1):
@@ -74,7 +78,7 @@ def estilo2():
         pon(m,bp(tick(),5000),t,.2)
     for n in(50,57,62,66,69):pon(m,pluck(hz(n),1.2,.5),8.8+(n-50)*.0015,.28)
     P=lambda t,g=.4,d=.22:pon(fx,papel(d),t,g);G=lambda t,g=.5:pon(fx,golpe(),t,g)
-    P(0,.35,.3);G(.32,.3)
+    P(0,.12 if VOZ else .35,.3);G(.32,.12 if VOZ else .3)
     for k in range(5):pon(fx,papel(.07),.72+k*.065,.13)
     P(1.24);G(1.42,.35)
     for i in range(11):pon(fx,ding(1500+rng.random()*1500,.45),1.42+i*.06,.07)
@@ -91,5 +95,5 @@ for n,f in(('1',estilo1),('2',estilo2)):
     m,fx=f();m*=.075/np.sqrt((m**2).mean());fx*=.55/np.abs(fx).max()
     env=np.sqrt(np.convolve(voz**2,np.ones(4800)/4800,'same'));duck=1-.55*np.clip(env/.08,0,1)
     x=voz*1.25+m*duck*.85+fx*(.55+.45*duck);x[-int(.12*SR):]*=np.linspace(1,0,int(.12*SR));x=np.tanh(x*1.4)/1.4;x/=np.abs(x).max()/.95
-    w=wave.open(f'audio{n}.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype(np.int16).tobytes());w.close()
+    w=wave.open(f'audio{n}{VOZ}.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype(np.int16).tobytes());w.close()
     print(n,'voz/fondo dB',20*np.log10(np.sqrt((voz[voz!=0]**2).mean())*1.25/np.sqrt(((m*duck*.85+fx*(.55+.45*duck))[voz!=0]**2).mean())))
